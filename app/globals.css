@@ -1,0 +1,563 @@
+@import "tailwindcss";
+
+/* =========================================================
+   BASE DARK / LIGHT MODES + 4 LUXURY THEME PALETTES
+   1. gold-black    (طلایی و مشکی)
+   2. cobalt-black  (آبی کاربنی و مشکی)
+   3. crimson-black (قرمز جیگری و مشکی)
+   4. pink-black    (صورتی و مشکی)
+   ========================================================= */
+
+:root,
+[data-theme="dark"],
+[data-theme="dark"][data-palette="gold-black"] {
+  --hasti-bg: #080808;
+  --hasti-footer-bg: #050505;
+  --hasti-surface: #111111;
+  --hasti-surface-elevated: #171717;
+  --hasti-fg: #F5F1E9;
+  --hasti-fg-muted: #A39E93;
+  --hasti-gold: #C6A15B;
+  --hasti-champagne: #E5D0A0;
+  --hasti-accent-dark: #9A7634;
+  --hasti-accent-fg: #080808;
+  --hasti-border: color-mix(in srgb, #C6A15B 26%, transparent);
+  --hasti-border-subtle: color-mix(in srgb, #F5F1E9 9%, transparent);
+  --hasti-input-bg: #0D0D0D;
+  --hasti-card-bg: #121212;
+  --hasti-header-bg: color-mix(in srgb, #080808 88%, transparent);
+}
+
+[data-theme="dark"][data-palette="cobalt-black"] {
+  --hasti-bg: #05070D;
+  --hasti-footer-bg: #03050A;
+  --hasti-surface: #0B1120;
+  --hasti-surface-elevated: #121A30;
+  --hasti-fg: #EEF2FA;
+  --hasti-fg-muted: #93A1BC;
+  --hasti-gold: #2E6BE6;
+  --hasti-champagne: #88B5FF;
+  --hasti-accent-dark: #18439E;
+  --hasti-accent-fg: #FFFFFF;
+  --hasti-border: color-mix(in srgb, #2E6BE6 34%, transparent);
+  --hasti-border-subtle: color-mix(in srgb, #DBE8FF 10%, transparent);
+  --hasti-input-bg: #080D18;
+  --hasti-card-bg: #0D1426;
+  --hasti-header-bg: color-mix(in srgb, #05070D 90%, transparent);
+}
+
+[data-theme="dark"][data-palette="crimson-black"] {
+  --hasti-bg: #090406;
+  --hasti-footer-bg: #060203;
+  --hasti-surface: #150A0D;
+  --hasti-surface-elevated: #1F0F14;
+  --hasti-fg: #F8F0F1;
+  --hasti-fg-muted: #B69DA2;
+  --hasti-gold: #A81F36;
+  --hasti-champagne: #EB8D9C;
+  --hasti-accent-dark: #6E1020;
+  --hasti-accent-fg: #FFF6F7;
+  --hasti-border: color-mix(in srgb, #C42B45 36%, transparent);
+  --hasti-border-subtle: color-mix(in srgb, #FCE8EB 10%, transparent);
+  --hasti-input-bg: #100709;
+  --hasti-card-bg: #160A0E;
+  --hasti-header-bg: color-mix(in srgb, #090406 90%, transparent);
+}
+
+[data-theme="dark"][data-palette="pink-black"] {
+  --hasti-bg: #090608;
+  --hasti-footer-bg: #060305;
+  --hasti-surface: #150E13;
+  --hasti-surface-elevated: #1F151D;
+  --hasti-fg: #FAF1F5;
+  --hasti-fg-muted: #B89FA9;
+  --hasti-gold: #DC6B9B;
+  --hasti-champagne: #F8BDD6;
+  --hasti-accent-dark: #A53F6B;
+  --hasti-accent-fg: #0B0609;
+  --hasti-border: color-mix(in srgb, #DC6B9B 34%, transparent);
+  --hasti-border-subtle: color-mix(in srgb, #FDEAF2 10%, transparent);
+  --hasti-input-bg: #10090E;
+  --hasti-card-bg: #160F14;
+  --hasti-header-bg: color-mix(in srgb, #090608 90%, transparent);
+}
+
+/* Light theme honoring all 4 palettes */
+[data-theme="light"],
+[data-theme="light"][data-palette="gold-black"] {
+  --hasti-bg: #F5F1E9;
+  --hasti-footer-bg: #0A0A0A;
+  --hasti-surface: #FAF8F4;
+  --hasti-surface-elevated: #FFFFFF;
+  --hasti-fg: #121212;
+  --hasti-fg-muted: #5C564D;
+  --hasti-gold: #9E7B38;
+  --hasti-champagne: #7A5C23;
+  --hasti-accent-dark: #6E521F;
+  --hasti-accent-fg: #FFFFFF;
+  --hasti-border: color-mix(in srgb, #9E7B38 28%, transparent);
+  --hasti-border-subtle: color-mix(in srgb, #121212 10%, transparent);
+  --hasti-input-bg: #FFFFFF;
+  --hasti-card-bg: #FFFFFF;
+  --hasti-header-bg: color-mix(in srgb, #F5F1E9 92%, transparent);
+}
+
+[data-theme="light"][data-palette="cobalt-black"] {
+  --hasti-bg: #F0F4FB;
+  --hasti-footer-bg: #050812;
+  --hasti-surface: #F7F9FE;
+  --hasti-surface-elevated: #FFFFFF;
+  --hasti-fg: #0D1526;
+  --hasti-fg-muted: #4A5875;
+  --hasti-gold: #1D4ED8;
+  --hasti-champagne: #1E40AF;
+  --hasti-accent-dark: #153494;
+  --hasti-accent-fg: #FFFFFF;
+  --hasti-border: color-mix(in srgb, #1D4ED8 26%, transparent);
+  --hasti-border-subtle: color-mix(in srgb, #0D1526 10%, transparent);
+  --hasti-input-bg: #FFFFFF;
+  --hasti-card-bg: #FFFFFF;
+  --hasti-header-bg: color-mix(in srgb, #F0F4FB 92%, transparent);
+}
+
+[data-theme="light"][data-palette="crimson-black"] {
+  --hasti-bg: #F9F2F3;
+  --hasti-footer-bg: #0B0406;
+  --hasti-surface: #FDF9FA;
+  --hasti-surface-elevated: #FFFFFF;
+  --hasti-fg: #1C0C10;
+  --hasti-fg-muted: #664950;
+  --hasti-gold: #8E192D;
+  --hasti-champagne: #6E1020;
+  --hasti-accent-dark: #5A0B19;
+  --hasti-accent-fg: #FFFFFF;
+  --hasti-border: color-mix(in srgb, #8E192D 26%, transparent);
+  --hasti-border-subtle: color-mix(in srgb, #1C0C10 10%, transparent);
+  --hasti-input-bg: #FFFFFF;
+  --hasti-card-bg: #FFFFFF;
+  --hasti-header-bg: color-mix(in srgb, #F9F2F3 92%, transparent);
+}
+
+[data-theme="light"][data-palette="pink-black"] {
+  --hasti-bg: #FBF2F6;
+  --hasti-footer-bg: #0B0609;
+  --hasti-surface: #FEF9FB;
+  --hasti-surface-elevated: #FFFFFF;
+  --hasti-fg: #1F1118;
+  --hasti-fg-muted: #6C515E;
+  --hasti-gold: #BE4779;
+  --hasti-champagne: #9B305E;
+  --hasti-accent-dark: #7D234A;
+  --hasti-accent-fg: #FFFFFF;
+  --hasti-border: color-mix(in srgb, #BE4779 26%, transparent);
+  --hasti-border-subtle: color-mix(in srgb, #1F1118 10%, transparent);
+  --hasti-input-bg: #FFFFFF;
+  --hasti-card-bg: #FFFFFF;
+  --hasti-header-bg: color-mix(in srgb, #FBF2F6 92%, transparent);
+}
+
+/* Paired .sfui conversion surface theme tokens */
+.sfui {
+  --sfui-bg: var(--hasti-bg);
+  --sfui-fg: var(--hasti-fg);
+  --sfui-surface: var(--hasti-surface);
+  --sfui-surface-fg: var(--hasti-fg);
+  --sfui-elevated: var(--hasti-surface-elevated);
+  --sfui-elevated-fg: var(--hasti-fg);
+  --sfui-accent: var(--hasti-gold);
+  --sfui-accent-fg: var(--hasti-accent-fg);
+  --sfui-muted: var(--hasti-fg-muted);
+  --sfui-border: var(--hasti-border);
+  --sfui-border-subtle: var(--hasti-border-subtle);
+  --sfui-radius: 0px;
+}
+
+/* =========================================================
+   GLOBAL IMAGE FRAME SHAPES (square | circle | arch گنبدی)
+   ========================================================= */
+
+.hasti-img-frame {
+  border-radius: 0px;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  transition: border-radius 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
+}
+
+.hasti-img-frame-cat {
+  border-radius: 0px;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  transition: border-radius 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
+}
+
+.hasti-img-frame-thumb {
+  border-radius: 0px;
+  overflow: hidden;
+  transition: border-radius 0.35s ease;
+}
+
+.hasti-img-frame-wrap {
+  padding: 0;
+  transition: padding 0.4s ease;
+}
+
+[data-image-shape="circle"] .hasti-img-frame-wrap {
+  padding: 1.15rem 1.15rem 0.25rem 1.15rem;
+}
+
+[data-image-shape="circle"] .hasti-img-frame {
+  border-radius: 9999px;
+  aspect-ratio: 1 / 1;
+  border: 1px solid var(--hasti-border);
+}
+
+[data-image-shape="circle"] .hasti-img-frame-cat {
+  border-radius: 9999px;
+  aspect-ratio: 1 / 1;
+}
+
+[data-image-shape="circle"] .hasti-img-frame-thumb {
+  border-radius: 9999px;
+  aspect-ratio: 1 / 1;
+}
+
+[data-image-shape="arch"] .hasti-img-frame-wrap {
+  padding: 0.75rem 0.75rem 0 0.75rem;
+}
+
+[data-image-shape="arch"] .hasti-img-frame {
+  border-radius: 999px 999px 0 0;
+  aspect-ratio: 4 / 5;
+  border: 1px solid var(--hasti-border);
+}
+
+[data-image-shape="arch"] .hasti-img-frame-cat {
+  border-radius: 999px 999px 0 0;
+  aspect-ratio: 4 / 5;
+}
+
+[data-image-shape="arch"] .hasti-img-frame-thumb {
+  border-radius: 999px 999px 0 0;
+}
+
+/* Preview utility overrides independent of document data-image-shape */
+.shape-preview-square {
+  border-radius: 0px;
+  aspect-ratio: 4 / 5;
+}
+.shape-preview-circle {
+  border-radius: 9999px;
+  aspect-ratio: 1 / 1;
+}
+.shape-preview-arch {
+  border-radius: 999px 999px 0 0;
+  aspect-ratio: 4 / 5;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--hasti-bg);
+  color: var(--hasti-fg);
+}
+
+body {
+  background-color: var(--hasti-bg);
+  color: var(--hasti-fg);
+  overflow-x: hidden;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+::selection {
+  background-color: color-mix(in srgb, var(--hasti-gold) 35%, transparent);
+  color: var(--hasti-fg);
+}
+
+html[lang="fa"] body {
+  font-family: var(--font-vazirmatn), system-ui, sans-serif;
+}
+
+html[lang="en"] body {
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+}
+
+.font-serif-luxury {
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+
+.font-fa {
+  font-family: var(--font-vazirmatn), system-ui, sans-serif;
+}
+
+/* =========================================================
+   HASTI BAGS Reusable Plain-CSS Design Language (Zero @apply)
+   ========================================================= */
+
+.hasti-panel {
+  background-color: var(--hasti-surface);
+  border: 1px solid var(--hasti-border-subtle);
+}
+
+.hasti-panel-gold {
+  background-color: var(--hasti-surface);
+  border: 1px solid var(--hasti-border);
+}
+
+.hasti-eyebrow {
+  font-size: 0.6875rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--hasti-gold);
+}
+
+.hasti-label {
+  display: block;
+  font-size: 0.6875rem;
+  color: var(--hasti-fg-muted);
+  margin-bottom: 0.375rem;
+}
+
+.hasti-field {
+  width: 100%;
+  background-color: var(--hasti-input-bg);
+  border: 1px solid var(--hasti-border);
+  padding: 0.625rem 0.875rem;
+  font-size: 0.75rem;
+  color: var(--hasti-fg);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hasti-field:focus {
+  outline: none;
+  border-color: var(--hasti-gold);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--hasti-gold) 35%, transparent);
+}
+
+.hasti-field::placeholder {
+  color: color-mix(in srgb, var(--hasti-fg-muted) 60%, transparent);
+}
+
+.hasti-btn-outline {
+  border: 1px solid color-mix(in srgb, var(--hasti-gold) 55%, transparent);
+  color: var(--hasti-gold);
+  background-color: transparent;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.hasti-btn-outline:hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--hasti-gold) 14%, transparent);
+  border-color: var(--hasti-gold);
+}
+
+.hasti-product-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--hasti-card-bg);
+  border: 1px solid var(--hasti-border-subtle);
+  transition: border-color 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hasti-product-card:hover {
+  border-color: color-mix(in srgb, var(--hasti-gold) 62%, transparent);
+  transform: translateY(-2px);
+}
+
+/* Variant axis controls — unbuyable options stay visible and disabled */
+.hasti-axis-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.9rem;
+  font-size: 0.75rem;
+  border: 1px solid var(--hasti-border-subtle);
+  background-color: var(--hasti-surface);
+  color: var(--hasti-fg-muted);
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.hasti-axis-pill:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--hasti-gold) 65%, transparent);
+  color: var(--hasti-fg);
+}
+
+.hasti-axis-pill[data-selected="true"] {
+  border-color: var(--hasti-gold);
+  background-color: color-mix(in srgb, var(--hasti-gold) 15%, transparent);
+  color: var(--hasti-fg);
+}
+
+.hasti-axis-pill:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+  text-decoration: line-through;
+  background-color: color-mix(in srgb, var(--hasti-surface) 70%, transparent);
+}
+
+.hasti-swatch-btn {
+  position: relative;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 9999px;
+  padding: 3px;
+  border: 1px solid var(--hasti-border-subtle);
+  background-color: transparent;
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.hasti-swatch-btn:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--hasti-gold) 70%, transparent);
+  transform: scale(1.06);
+}
+
+.hasti-swatch-btn[data-selected="true"] {
+  border-color: var(--hasti-gold);
+  box-shadow: 0 0 0 1px var(--hasti-gold);
+}
+
+.hasti-swatch-btn:disabled {
+  opacity: 0.32;
+  cursor: not-allowed;
+}
+
+.hasti-swatch-btn:disabled::after {
+  content: "";
+  position: absolute;
+  inset: 50% -2px auto -2px;
+  height: 1.5px;
+  background-color: var(--hasti-fg-muted);
+  transform: rotate(-45deg);
+}
+
+.hasti-spec-tile {
+  padding: 1.25rem;
+  background-color: var(--hasti-surface);
+  border: 1px solid var(--hasti-border-subtle);
+  transition: border-color 0.3s ease;
+}
+
+.hasti-spec-tile:hover {
+  border-color: color-mix(in srgb, var(--hasti-gold) 45%, transparent);
+}
+
+/* Dynamic metallic accent text & CTA buttons driven by active palette */
+.text-gold-metallic {
+  background: linear-gradient(
+    125deg,
+    var(--hasti-accent-dark) 0%,
+    var(--hasti-champagne) 45%,
+    var(--hasti-gold) 78%,
+    var(--hasti-accent-dark) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.btn-gold-luxury {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    120deg,
+    var(--hasti-accent-dark) 0%,
+    var(--hasti-gold) 52%,
+    var(--hasti-champagne) 100%
+  );
+  color: var(--hasti-accent-fg);
+  transition: transform 0.25s ease, filter 0.25s ease, box-shadow 0.3s ease;
+}
+
+.btn-gold-luxury:hover:not(:disabled) {
+  filter: brightness(1.07);
+  box-shadow: 0 10px 30px -12px color-mix(in srgb, var(--hasti-gold) 52%, transparent);
+}
+
+.btn-gold-luxury::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, #ffffff 30%, transparent),
+    transparent
+  );
+  transform: skewX(-20deg);
+  transition: left 0.7s ease;
+}
+
+.btn-gold-luxury:hover:not(:disabled)::after {
+  left: 140%;
+}
+
+.hairline-gold {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--hasti-gold) 60%, transparent),
+    transparent
+  );
+  height: 1px;
+}
+
+/* Luxury scroll reveal */
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(22px);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal-hidden,
+  .reveal-visible,
+  .hasti-product-card {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .btn-gold-luxury::after {
+    display: none;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: var(--hasti-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--hasti-gold) 36%, transparent);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--hasti-gold) 62%, transparent);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}
